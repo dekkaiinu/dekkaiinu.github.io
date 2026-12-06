@@ -36,7 +36,9 @@ const formatDate = (d: Date) =>
       {tagFilters.map((f) => <option value={f.value}>{f.label}</option>)}
     </select>
     <div class="size-control">
-      <input type="range" id="size-slider" min="150" max="420" step="10" value="420" aria-label="size" />
+      <span class="size-sign" aria-hidden="true">−</span>
+      <input type="range" id="size-slider" min="150" max="420" step="10" value="420" aria-label="size" style="--p: 1" />
+      <span class="size-sign" aria-hidden="true">+</span>
     </div>
   </div>
 </Header>
@@ -173,6 +175,11 @@ const formatDate = (d: Date) =>
     color: var(--color-muted);
   }
 
+  .size-sign {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
   /* サイズバー: 線だけのデザイン（|-----|--| の形。両端の目盛り + 縦線のつまみ） */
   #size-slider {
     --line: var(--color-muted);
@@ -181,9 +188,12 @@ const formatDate = (d: Date) =>
     width: 140px;
     height: 16px;
     margin: 0;
+    /* --p: 現在値の割合(0〜1)。JS が更新。つまみより左の線を太くして現在の大きさを示す */
+    --fill: calc(var(--p, 1) * (100% - 2px) + 1px);
     background:
-      linear-gradient(var(--line), var(--line)) left center / 1px 9px no-repeat,
-      linear-gradient(var(--line), var(--line)) right center / 1px 9px no-repeat,
+      linear-gradient(var(--line), var(--line)) left center / 1px 6px no-repeat,
+      linear-gradient(var(--line), var(--line)) right center / 1px 6px no-repeat,
+      linear-gradient(var(--line), var(--line)) left center / var(--fill) 3px no-repeat,
       linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
     cursor: pointer;
   }
@@ -206,7 +216,8 @@ const formatDate = (d: Date) =>
     -webkit-appearance: none;
     appearance: none;
     width: 2px;
-    height: 16px;
+    height: 10px;
+    margin-top: 3px;
     background: var(--line);
     border: none;
     border-radius: 0;
@@ -219,7 +230,7 @@ const formatDate = (d: Date) =>
 
   #size-slider::-moz-range-thumb {
     width: 2px;
-    height: 16px;
+    height: 10px;
     background: var(--line);
     border: none;
     border-radius: 0;
@@ -444,7 +455,19 @@ const formatDate = (d: Date) =>
     flushRow(true);
   }
 
-  slider?.addEventListener('input', layoutGallery);
+  // スライダーの塗り（つまみより左の太線）を現在値に合わせる
+  const updateSliderFill = () => {
+    if (!slider) return;
+    const min = Number(slider.min);
+    const max = Number(slider.max);
+    slider.style.setProperty('--p', String((Number(slider.value) - min) / (max - min)));
+  };
+  updateSliderFill();
+
+  slider?.addEventListener('input', () => {
+    updateSliderFill();
+    layoutGallery();
+  });
 
   tagSelect?.addEventListener('change', () => {
     const tag = tagSelect.value;
