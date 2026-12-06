@@ -64,7 +64,7 @@ const formatDate = (d: Date) =>
                 <span class="card-tag">{tg}</span>
               ))}
             </span>
-            <span class="card-title">{p.data.title}</span>
+            <span class="card-title" title={p.data.title}>{p.data.title}</span>
           </div>
         </a>
       ))
@@ -221,31 +221,41 @@ const formatDate = (d: Date) =>
   /* 画像の下: タグとタイトルを横並び、収まらなければ折り返し */
   .card-meta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 8px;
+    flex-direction: column;
+    gap: 4px;
     margin-top: 8px;
     /* 画像は隣とくっつくが、タイトルは左右に余白を取って隣と離す */
     padding: 0 8px;
+    min-width: 0;
   }
 
-  /* タグはカード内で折り返す（隣カードへのはみ出しを防止） */
+  /* タグは1行まで。はみ出す分は「…」で省略 */
   .card-tags {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.6;
   }
 
   .card-tag {
     font-size: 0.72rem;
     color: var(--color-muted);
     background: var(--color-chip);
-    border-radius: 999px;
-    padding: 1px 8px;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-right: 4px;
   }
 
+  /* タイトルは2行まで。はみ出す分は「…」で省略（全文は詳細パネルに表示） */
   .card-title {
     font-size: 0.86rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
 
   /* --- 詳細パネル（固定配置・ホバー/タップ時のみ表示） --- */
