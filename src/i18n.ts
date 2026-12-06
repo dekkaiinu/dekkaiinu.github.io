@@ -17,6 +17,8 @@ export const profile = {
   ],
   /** Google Scholar 等のプロフィール（構造化データの sameAs に使用） */
   scholar: 'https://scholar.google.co.jp/citations?hl=ja&user=LtNoEXIAAAAJ',
+  /** 業績の著者リストで太字にする本人の表記 */
+  authorNames: ['Y. Noboru', '昇洋太'],
 };
 
 /**
@@ -36,7 +38,10 @@ export const tagFilters: { value: string; label: string }[] = [
 export const pubUI = {
   all: 'All',
   tags: 'Tags',
+  authors: 'Authors',
   publication: 'Publication',
+  pages: 'Pages',
+  doi: 'DOI',
   venue: 'Venue',
   date: 'Date',
   link: 'Link',

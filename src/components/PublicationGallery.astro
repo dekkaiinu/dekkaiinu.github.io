@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Header from './Header.astro';
-import { pubUI, tagFilters, type Lang } from '../i18n';
+import { profile, pubUI, tagFilters, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -83,6 +83,19 @@ const formatDate = (d: Date) =>
           <dl class="detail-list">
             <dt>{pubUI.tags}</dt>
             <dd>{entry.data.tag.join(', ')}</dd>
+            {entry.data.authors && (
+              <Fragment>
+                <dt>{pubUI.authors}</dt>
+                <dd>
+                  {entry.data.authors.map((a, i) => (
+                    <Fragment>
+                      {i > 0 && ', '}
+                      {profile.authorNames.includes(a) ? <strong>{a}</strong> : a}
+                    </Fragment>
+                  ))}
+                </dd>
+              </Fragment>
+            )}
             {entry.data.publication && (
               <Fragment>
                 <dt>{pubUI.publication}</dt>
@@ -93,6 +106,22 @@ const formatDate = (d: Date) =>
               <Fragment>
                 <dt>{pubUI.venue}</dt>
                 <dd>{entry.data.venue}</dd>
+              </Fragment>
+            )}
+            {entry.data.pages && (
+              <Fragment>
+                <dt>{pubUI.pages}</dt>
+                <dd>{entry.data.pages}</dd>
+              </Fragment>
+            )}
+            {entry.data.doi && (
+              <Fragment>
+                <dt>{pubUI.doi}</dt>
+                <dd>
+                  <a href={`https://doi.org/${entry.data.doi}`} target="_blank" rel="noopener noreferrer">
+                    {entry.data.doi}
+                  </a>
+                </dd>
               </Fragment>
             )}
             <dt>{pubUI.date}</dt>
