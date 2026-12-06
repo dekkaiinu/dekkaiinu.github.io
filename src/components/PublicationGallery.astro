@@ -197,7 +197,8 @@ const formatDate = (d: Date) =>
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 16px;
+    /* 縦は行間を空け、横は画像同士をくっつける */
+    gap: 16px 0;
   }
 
   .card {
@@ -215,8 +216,6 @@ const formatDate = (d: Date) =>
     width: 100%;
     height: auto;
     display: block;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
   }
 
   /* 画像の下: タグとタイトルを横並び、収まらなければ折り返し */
@@ -226,6 +225,8 @@ const formatDate = (d: Date) =>
     align-items: baseline;
     gap: 4px 8px;
     margin-top: 8px;
+    /* 画像は隣とくっつくが、タイトルは左右に余白を取って隣と離す */
+    padding: 0 8px;
   }
 
   /* タグはカード内で折り返す（隣カードへのはみ出しを防止） */
@@ -333,7 +334,8 @@ const formatDate = (d: Date) =>
 </style>
 
 <script>
-  const GAP = 16;
+  // 横方向の画像間隔（CSS の column-gap と一致させる）
+  const GAP = 0;
   const gallery = document.getElementById('gallery');
   const slider = document.getElementById('size-slider') as HTMLInputElement | null;
   const tagSelect = document.getElementById('tag-filter') as HTMLSelectElement | null;
