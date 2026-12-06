@@ -36,9 +36,7 @@ const formatDate = (d: Date) =>
       {tagFilters.map((f) => <option value={f.value}>{f.label}</option>)}
     </select>
     <div class="size-control">
-      <span class="size-sign" aria-hidden="true">−</span>
       <input type="range" id="size-slider" min="150" max="420" step="10" value="420" aria-label="size" />
-      <span class="size-sign" aria-hidden="true">+</span>
     </div>
   </div>
 </Header>
@@ -175,14 +173,56 @@ const formatDate = (d: Date) =>
     color: var(--color-muted);
   }
 
-  .size-sign {
-    font-size: 1rem;
-    line-height: 1;
+  /* サイズバー: 線だけのデザイン（|-----|--| の形。両端の目盛り + 縦線のつまみ） */
+  #size-slider {
+    --line: var(--color-muted);
+    -webkit-appearance: none;
+    appearance: none;
+    width: 140px;
+    height: 16px;
+    margin: 0;
+    background:
+      linear-gradient(var(--line), var(--line)) left center / 1px 9px no-repeat,
+      linear-gradient(var(--line), var(--line)) right center / 1px 9px no-repeat,
+      linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+    cursor: pointer;
   }
 
-  #size-slider {
-    width: 140px;
-    accent-color: var(--color-muted);
+  #size-slider:focus {
+    outline: none;
+  }
+
+  #size-slider:focus-visible {
+    outline: 1px dotted var(--line);
+    outline-offset: 4px;
+  }
+
+  #size-slider::-webkit-slider-runnable-track {
+    height: 16px;
+    background: transparent;
+  }
+
+  #size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 2px;
+    height: 16px;
+    background: var(--line);
+    border: none;
+    border-radius: 0;
+  }
+
+  #size-slider::-moz-range-track {
+    height: 16px;
+    background: transparent;
+  }
+
+  #size-slider::-moz-range-thumb {
+    width: 2px;
+    height: 16px;
+    background: var(--line);
+    border: none;
+    border-radius: 0;
   }
 
   /* --- ギャラリー本体（コンテンツ枠の全幅） --- */
